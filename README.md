@@ -9,7 +9,6 @@
 | `El Paso County - Fleet Services - Electrical*.pdf` | תוכנית חשמל, מקורית ומסומנת (כשל 1) |
 | `Bullhead City - Park Restroom - Electrical*.pdf` | תוכנית חשמל, מקורית ומסומנת (כשל 2) |
 | `Bullhead City - Park Restroom - Structural Calcs*.pdf` | חישובים סטטיים, מקוריים ומסומנים (כשל 3) |
-| `דוח ערך - אחרי צוות אדום.pdf`, `דוח ממצאים.html` | גרסאות קודמות |
 
 התוכניות המקוריות הן מסמכי מכרז ציבוריים שפורסמו באתרי El Paso County ו-Bullhead City.
 ועדת המומחים והצוות האדום בדוח הם סימולציה שבוצעה בעזרת כלי בינה מלאכותית.
