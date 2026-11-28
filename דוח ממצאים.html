@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>דוח ממצאים – תוכניות חשמל</title>
+<style>
+  :root { --fg:#1d1d1f; --muted:#555; --bg:#fff; --line:#ddd; --red:#c62828; --amber:#b26a00; --card:#fafafa; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#eee; --muted:#aaa; --bg:#161616; --line:#333; --red:#ef5350; --amber:#ffb74d; --card:#1f1f1f; } }
+  body { font-family: -apple-system, "Segoe UI", Arial, sans-serif; background:var(--bg); color:var(--fg); max-width:860px; margin:0 auto; padding:32px 16px; line-height:1.65; }
+  h1 { margin-bottom:4px; } .sub { color:var(--muted); margin-top:0; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:20px 24px; margin:24px 0; }
+  .sev { display:inline-block; font-weight:700; padding:2px 10px; border-radius:6px; color:#fff; font-size:.9em; }
+  .high { background:var(--red); } .med { background:var(--amber); }
+  table { border-collapse:collapse; width:100%; margin:12px 0; } td, th { border:1px solid var(--line); padding:6px 10px; text-align:right; }
+  code, .ltr { direction:ltr; unicode-bidi:embed; font-family: Menlo, monospace; }
+  a { color:inherit; }
+</style>
+</head>
+<body>
+<h1>דוח ממצאים: תוכניות חשמל ממכרזים ציבוריים</h1>
+<p class="sub">נבדק ב-28.11.2026. הכשלים מסומנים גם בתוך קובצי ה-PDF שבשמם "מסומן": מסגרת אדומה עם פתק.</p>
+
+<div class="card">
+  <h2><span class="sev high">חמור</span> כשל 1: ציוד בדירוג 5,000A מותקן בנקודה שבה זרם הקצר 11,959A</h2>
+  <p><b>הפרויקט:</b> El Paso County – Fleet Services, ‏2747 E. Las Vegas St, קולורדו ספרינגס. מכרז 23-063, משרד 51EC. גיליונות E-602 ו-ED-701.<br>
+  <b>קובץ:</b> El Paso County - Fleet Services - Electrical - מסומן.pdf (עמ' 4 ו-5)</p>
+  <table>
+    <tr><th>נתון (מהתוכנית עצמה)</th><th>ערך</th></tr>
+    <tr><td>זרם קצר מחושב ביחידת האוויר MAU-1 (טבלת Calculated Short Values)</td><td class="ltr">11,959 A</td></tr>
+    <tr><td>SCCR מינימלי שנדרש מהיחידה</td><td class="ltr">5,000 A</td></tr>
+    <tr><td>ההצדקה בתוכנית</td><td>"let-through" של נתיך Class RK5 ‏(FRS-R) קטן מ-2,000A "לפי מידע מהספק"</td></tr>
+  </table>
+  <p><b>למה זה כשל:</b> לפי ה-NEC (סעיפים 110.10 ו-440.10(A)) אסור להתקין ציוד במקום שבו זרם הקצר הזמין גבוה מה-SCCR המסומן עליו. "הגנה" באמצעות ה-let-through של נתיך מתקבלת רק כשצירוף הנתיך והציוד נבדק ורשום ב-UL ומסומן על היחידה. כאן מדובר בחישוב "up-over-and-down", ש-UL והקוד לא מכירים בו. Bussmann, היצרנית של הנתיך הזה עצמו, מזהירה מפני השימוש הזה. בנוסף, Class RK5 הוא הנתיך שמגביל זרם הכי פחות מבין הסוגים הנפוצים.</p>
+  <p><b>הסכנה:</b> בקצר בתוך היחידה, הרכיבים בלוח הבקרה שלה עלולים להתפוצץ או להתלקח. היחידה מותקנת במוסך שעובדים בו.</p>
+  <p><b>התיקון:</b> להזמין יחידה עם SCCR של 14kA לפחות, או יחידה שמסומנת ל-SCCR גבוה "when protected by Class J/RK1 fuses" (צירוף רשום).</p>
+  <p><b>הערה:</b> בגרסה הקודמת של הממצא כתבתי פער של פי 3, מול 15kA. לפי טבלת זרמי הקצר בתוכנית, הזרם בנקודה הוא 11,959A, כך שהפער הוא פי 2.4. ה-15,000A בהערה מתייחס לנתוני הבדיקה של הנתיך.</p>
+</div>
+
+<div class="card">
+  <h2><span class="sev med">בינוני</span> כשל 2: לוח חשמל בדירוג נמוך מזרם הקצר שהמתכנן עצמו חישב</h2>
+  <p><b>הפרויקט:</b> Community Park Restroom, ‏1251 Hwy 95, ‏Bullhead City, אריזונה. גיליון E2.01, ‏Maven Engineering.<br>
+  <b>קובץ:</b> Bullhead City - Park Restroom - Electrical - מסומן.pdf (עמ' 2)</p>
+  <table>
+    <tr><th>נתון</th><th>ערך</th></tr>
+    <tr><td>זרם קצר בלוח A (Fault Current Schedule)</td><td class="ltr">10,931 A</td></tr>
+    <tr><td>דירוג המפסקים של לוח A</td><td class="ltr">10,000 AIC</td></tr>
+    <tr><td>חישוב חוזר: 13,900A בכניסה, ועוד 37 רגל של כבל 3/0 Cu</td><td class="ltr">120 V / 0.01098 Ω ≈ 10,930 A ✓</td></tr>
+  </table>
+  <p><b>למה זה כשל:</b> מפסק שזרם הקצר גבוה מכושר הניתוק שלו עלול לא לנתק, ואפילו להתפוצץ (NEC 110.9). התוכנית מסתמכת על הערת "series rating 65K/10K", אבל דירוג כזה מניח מפסק ראשי של 65kA. בתרשים החד-קווי ההגנה הראשית היא נתיכי Class RK1 ‏(LPN-RK) של 200A, ולא מצוין צירוף טורי שנבדק ורשום.</p>
+  <p><b>התיקון:</b> לוח A עם מפסקים של 14kA או 22kA, תוספת עלות קטנה. החריגה היא כ-9%, אבל זו הפרת קוד ברורה.</p>
+</div>
+
+<div class="card">
+  <h2>מה נבדק ונמצא תקין</h2>
+  <ul>
+    <li>El Paso: חישוב העומסים בלוח HFS (139.3 kVA, ‏168A, מתחת למפסק ראשי של 200A), מוליכי ההזנה, וזרמי הקצר בלוח HFS (11,959A מול 14,000 AIC).</li>
+    <li>Bullhead: מוליכים ומפסקים לדוד המים (30A, ‏#10) וליחידת המיזוג, הארקה ומוליך הארקה.</li>
+  </ul>
+  <p><b>מגבלות:</b> הבדיקה מבוססת רק על הגיליונות שפורסמו. לא ראיתי מפרטים טכניים, הבהרות למכרז (addenda) או את תוכניות הביצוע הסופיות, שאולי תיקנו את הנקודות האלה. לפני שימוש בממצאים מול גורם רשמי, כדאי שמהנדס חשמל יעבור עליהם.</p>
+</div>
+
+<h3>מקורות</h3>
+<ul>
+  <li><a href="https://assets-wpdev.elpasoco.com/wp-content/uploads/sites/2/procurement/Solicitations/23-063-RFP-Attachment-D-Electrical-Drawings.pdf">El Paso County RFP 23-063 – Electrical Drawings</a></li>
+  <li><a href="https://www.bullheadcityaz.gov/media/x5hjqlh1/06-electrical-fbo.pdf">Bullhead City – Community Park Restroom – Electrical</a></li>
+</ul>
+</body>
+</html>
